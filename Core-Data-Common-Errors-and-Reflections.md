@@ -74,8 +74,12 @@ func getData(search: String = "cookies") {
 
 The model file needed the title Attribute of the Entity to be non-optional and used in a constraint. Here's 2k words:
 
-![Entity constraint](https://github.com/C4Q/AC3.2-Unit5-MidUnitAssesment/blob/master/core_data_unique_1.png)
-![Attribute setting](https://github.com/C4Q/AC3.2-Unit5-MidUnitAssesment/blob/master/core_data_unique_2.png)
+_Make the attribute non-optional_
+![Attribute](https://github.com/C4Q/AC3.2-Unit5-MidUnitAssesment/blob/master/core_data_unique_1.png)
+
+
+_Add a constraint to the Entity, naming the field you wish to be unique_
+![Entity](https://github.com/C4Q/AC3.2-Unit5-MidUnitAssesment/blob/master/core_data_unique_2.png)
 
 ### Spelling
 
