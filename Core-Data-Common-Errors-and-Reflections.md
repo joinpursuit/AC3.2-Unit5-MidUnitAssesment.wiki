@@ -21,5 +21,45 @@ That caused a trigger of the delegate methods in the middle of viewDidLoad, whic
     }
 ```
 
+### ```getData```
+
+    func getData(search: String = "cookies") {
+        APIRequestManager.manager.getData(endPoint: "http://www.recipepuppy.com/api/?q=\(search)")  { (data: Data?) in
+            if let validData = data {
+                if let jsonData = try? JSONSerialization.jsonObject(with: validData, options:[]) {
+                    if let wholeDict = jsonData as? [String:Any],
+                        let records = wholeDict["results"] as? [[String:Any]] {
+                        
+                        let appDelegate = UIApplication.shared.delegate as! AppDelegate
+                        let pc = appDelegate.persistentContainer
+                        pc.performBackgroundTask { (context: NSManagedObjectContext) in
+                            context.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+                            
+                            // Comment #2
+                            // insert your core data objects here
+                            for record in records {
+                                // you could do this
+                                let recordData = NSEntityDescription.insertNewObject(forEntityName: "Recipe", into: context) as? Recipe
+                                // or this
+                                let recordData = Recipe(context: context)
+                                recordData?.populate(from: record)
+                            }
+                            do {
+                                try context.save()
+                            }
+                            catch let error {
+                                print(error)
+                            }
+                            
+                            DispatchQueue.main.async {
+                                self.initializeFetchedResultsController()
+                                self.tableView.reloadData()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 
 ## Other
