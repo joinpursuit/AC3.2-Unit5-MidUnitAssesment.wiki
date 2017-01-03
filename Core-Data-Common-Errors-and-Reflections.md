@@ -23,6 +23,13 @@ That caused a trigger of the delegate methods in the middle of viewDidLoad, whic
 
 ### ```getData```
 
+There were a few types of errors with the insertion of data into Core Data.
+
+* Need to loop over JSON dictionaries.
+* Need to insert on the ```context``` object passed to the block in ```performBackgroundTask```.
+* Need to create the new managed object inside the loop. This is how objects are instantiated.
+* **Should** only save after the loop (not in it). This is an optimization.
+
 ```swift
 func getData(search: String = "cookies") {
   APIRequestManager.manager.getData(endPoint: "http://www.recipepuppy.com/api/?q=\(search)")  { (data: Data?) in
@@ -61,6 +68,8 @@ func getData(search: String = "cookies") {
     }
   }
 }
+```
+
 ## Other
 
 ### Spelling
