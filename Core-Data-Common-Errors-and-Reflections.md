@@ -81,6 +81,32 @@ _Make the attribute non-optional_
 _Add a constraint to the Entity, naming the field you wish to be unique_
 ![Entity](https://github.com/C4Q/AC3.2-Unit5-MidUnitAssesment/blob/master/core_data_unique_2.png)
 
+## The Filter
+
+```swift
+func initializeFetchedResultsController(filter: String? = nil) {
+  let request: NSFetchRequest<Recipe> = Recipe.fetchRequest()
+  let sort = NSSortDescriptor(key: "title", ascending: true)
+  request.sortDescriptors = [sort]
+
+  if let filter = filter {
+    let predicate: NSPredicate = NSPredicate(format: "ingredients CONTAINS[c] %@", filter)
+    request.predicate = predicate
+  }
+
+  fetchedResultsController = NSFetchedResultsController(fetchRequest: request, managedObjectContext: mainContext, sectionNameKeyPath: nil, cacheName: nil)
+  fetchedResultsController.delegate = self
+  
+  do {
+    try fetchedResultsController.performFetch()
+  } catch {
+    fatalError("Failed to initialize FetchedResultsController: \(error)")
+  }
+}
+```
+
+* The instructions were to search on "ingredients", not the title, but I didn't take off for that. 
+* Some forgot the [c] that makes the search case insensitive. In combination with the automatic capitalization of the entry this resulted in empty reuslts.
 ### Spelling
 
 I know this sounds really nit-picky. Misspelling is an honest mistake but it bears stating that on a codebase that will live over time it is certainly worth fixing spelling errors once discovered.
