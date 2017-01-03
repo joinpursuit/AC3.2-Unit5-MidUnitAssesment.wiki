@@ -1,4 +1,4 @@
-## Errors
+## Crashing
 
 A very common cause of crashing was trying to access ```fetchedResultsController``` in the delegate methods before it was initialized. And this was caused by this line in ```viewDidLoad```:
 
@@ -106,7 +106,8 @@ func initializeFetchedResultsController(filter: String? = nil) {
 ```
 
 * The instructions were to search on "ingredients", not the title, but I didn't take off for that. 
-* Some forgot the [c] that makes the search case insensitive. In combination with the automatic capitalization of the entry this resulted in empty reuslts.
+* Some forgot the [c] that makes the search case insensitive. In combination with the automatic capitalization of the entry this caused empty results.
+
 ### Spelling
 
 I know this sounds really nit-picky. Misspelling is an honest mistake but it bears stating that on a codebase that will live over time it is certainly worth fixing spelling errors once discovered.
