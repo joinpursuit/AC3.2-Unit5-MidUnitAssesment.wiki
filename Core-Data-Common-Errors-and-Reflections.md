@@ -108,6 +108,12 @@ func initializeFetchedResultsController(filter: String? = nil) {
 * The instructions were to search on "ingredients", not the title, but I didn't take off for that. 
 * Some forgot the [c] that makes the search case insensitive. In combination with the automatic capitalization of the entry this caused empty results.
 
-### Spelling
+### Miscellanea
+ 
+#### Spelling
 
 I know this sounds really nit-picky. Misspelling is an honest mistake but it bears stating that on a codebase that will live over time it is certainly worth fixing spelling errors once discovered.
+
+#### Strategy
+
+There were some reports of those who spent an unbalanced amount of time on the two halves of the assessment. Some points were left on the table by not getting to one part or another. I think this strategy carries through to other applications in the field, from interviews to work allotted to a timeframe, either a whole project or a sprint. It's good to get a sense of the scale of the work and then dive into it.
