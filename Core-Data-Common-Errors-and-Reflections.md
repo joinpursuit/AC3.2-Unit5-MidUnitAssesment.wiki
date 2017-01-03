@@ -63,3 +63,7 @@ That caused a trigger of the delegate methods in the middle of viewDidLoad, whic
     }
 
 ## Other
+
+### Spelling
+
+I know this sounds really nit-picky. Misspelling is an honest mistake but it bears stating that on a codebase that will live over time it is certainly worth fixing spelling errors once discovered.
