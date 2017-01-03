@@ -70,7 +70,11 @@ func getData(search: String = "cookies") {
 }
 ```
 
-## Other
+### Uniquing
+
+The model file needed the title Attribute of the Entity to be non-optional and used in a constraint. Here's 2k words:
+
+
 
 ### Spelling
 
