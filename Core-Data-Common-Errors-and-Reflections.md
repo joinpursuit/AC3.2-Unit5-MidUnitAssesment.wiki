@@ -23,7 +23,7 @@ That caused a trigger of the delegate methods in the middle of viewDidLoad, whic
 
 ### ```getData```
 
-
+```swift
 func getData(search: String = "cookies") {
   APIRequestManager.manager.getData(endPoint: "http://www.recipepuppy.com/api/?q=\(search)")  { (data: Data?) in
     if let validData = data {
